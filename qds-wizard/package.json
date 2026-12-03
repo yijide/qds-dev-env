@@ -1,0 +1,76 @@
+{
+  "name": "@local/qds-environment-wizard",
+  "version": "0.3.0-alpha.7",
+  "description": "Development environment selection wizard: read-only detection, install plan and removal preview; no direct destructive operations.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "core.mjs",
+    "service.mjs",
+    "detect.mjs",
+    "catalog.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "SKILL.md",
+    "removal-policy.md",
+    "LICENSE",
+    "async-control.mjs",
+    "smoke-installed.mjs"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-isolation=none core.test.mjs service.test.mjs client.render.test.mjs repair.test.mjs release.test.mjs release028.test.mjs",
+    "test:installed": "node smoke-installed.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "compat": {
+      "hostApi": [
+        "slots",
+        "locale",
+        "sessions",
+        "commands",
+        "tools",
+        "fs"
+      ],
+      "cssTokens": [
+        "--dsw-alias-bg-base",
+        "--dsw-alias-bg-layer-1",
+        "--dsw-alias-bg-layer-2",
+        "--dsw-alias-border-l1",
+        "--dsw-alias-border-l2",
+        "--dsw-alias-brand-primary",
+        "--dsw-alias-label-primary",
+        "--dsw-alias-label-secondary",
+        "--dsw-alias-state-error-primary",
+        "--dsw-alias-state-success-primary",
+        "--dsw-alias-state-warn-primary"
+      ],
+      "degradation": "缺 API 时面板显示「加载失败」并列出缺项；缺设计令牌时用内置兜底色，不会白屏或黑底黑字。",
+      "notes": "面板依赖宿主内部 API 与 --dsw-alias-* 设计令牌。宿主大版本升级后请先核对这两项再发布本插件。"
+    }
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  }
+}

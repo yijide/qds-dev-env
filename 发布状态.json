@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.8",
+  "wizardVersion": "0.3.0-alpha.7",
+  "channel": "release-candidate",
+  "releaseApproved": false,
+  "executionAvailable": false,
+  "gates": [
+    {
+      "id": "AUTOMATED",
+      "status": "PASS"
+    },
+    {
+      "id": "HOST",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "WINDOWS_E2E",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "SIGNATURE_POLICY",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "STANDALONE_EXECUTOR",
+      "status": "NOT_IMPLEMENTED"
+    }
+  ]
+}

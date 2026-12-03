@@ -1,0 +1,55 @@
+# OS / editor local state
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local release artifacts; source VERSION and documentation stay tracked
+/dist/
+/release-artifacts/
+*.zip
+*.7z
+
+# Test evidence may contain machine identifiers or secrets: review before sharing
+/test-results/
+/tests/artifacts/
+/local-evidence/
+*.log
+*.dmp
+*.dump
+
+# Credentials and local settings (ignore rules are not a secret scanner)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+
+# VM images, saved state and installer payloads are not source deliverables
+*.vhd
+*.vhdx
+*.vmdk
+*.vdi
+*.vmem
+*.vmss
+*.iso
+*.exe
+*.msi
+*.msix
+
+# Private install state and permission diagnostics
+/local-state/
+/permission-recovery/
+
+# Incidental tool caches
+__pycache__/
+*.pyc
+node_modules/

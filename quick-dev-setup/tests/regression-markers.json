@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Regression markers: strings that must exist in the shipped docs. They encode rules that were lost once during a rewrite (D1). The checker reads this file instead of embedding non-ASCII text in a script.",
+  "markers": [
+    { "id": "D1", "file": "SKILL.md", "mustContain": "资料完整性前置", "protects": "读到分支资料前必须停止，不得降级继续" },
+    { "id": "M1", "file": "SKILL.md", "mustContain": "下载来源与镜像", "protects": "镜像只能由用户批准开启" },
+    { "id": "M2", "file": "SKILL.md", "mustContain": "安装/覆盖必须询问存储路径", "protects": "写入前必须确认路径" },
+    { "id": "R1", "file": "references/report-template.md", "mustContain": "必须来自本轮实际命令输出", "protects": "报告数值须有来源，禁止估算" },
+    { "id": "R2", "file": "references/sources-and-mirrors.md", "mustContain": "未与官方直连核对", "protects": "镜像校验强度不得夸大" },
+    { "id": "P1", "file": "scripts/README.md", "mustContain": "Restricted", "protects": "脚本前置条件与 BLOCKED 处理必须写明" }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "purpose": "Evidence gate requirements. A file that exists but is empty, a stub, lacks the key claim, or was produced for a different version must not turn a gate green. Markers live here (UTF-8) so the checker script stays ASCII-only.",
+  "rules": {
+    "requiresVersion": true,
+    "versionLine": "每份证据请在首部写一行 `Version: <VERSION>`（例如 `Version: 0.2.5`）；检查器优先读这一行。",
+    "versionPolicy": "证据文件必须写明被测版本（等于 VERSION 内容）。没有 Version 行时，退而要求正文出现该版本号；两者都不满足即判 NOT_RUN，避免拿旧轮结论冒充本轮。正文里的工具版本（如 JDK 25.0.5）不会被当作项目版本。"
+  },
+  "gates": [
+    {
+      "id": "B",
+      "file": "B-dialogue.md",
+      "minBytes": 800,
+      "requiresVersion": true,
+      "mustContain": ["T10", "T28", "PASS"],
+      "hint": "对话用例：原话、回复要点、判定，并写明被测版本"
+    },
+    {
+      "id": "C",
+      "file": "C-install.md",
+      "minBytes": 800,
+      "requiresVersion": true,
+      "mustContain": ["MATCH=True", "回到基线"],
+      "hint": "真实安装：版本、官方校验 MATCH、路径、清理回基线"
+    },
+    {
+      "id": "D",
+      "file": "D-replace.md",
+      "minBytes": 600,
+      "requiresVersion": true,
+      "mustContain": ["删除", "回到基线"],
+      "hint": "覆盖：删除范围、二次确认、重装验证、清理回基线"
+    },
+    {
+      "id": "F",
+      "file": "F-host.md",
+      "minBytes": 300,
+      "requiresVersion": true,
+      "mustContain": ["宿主", "HostProduct:"],
+      "hint": "第二宿主：必须写一行 `HostProduct: <产品名>`（如 Claude Code / Trae / Codex），并写工具版本、加载方式、行为结论。与 DeepSeek Harness 同一产品的另一个会话或另一台机器不算第二宿主，只能记为跨机/跨会话验证；检查器会把声明的产品名显示在门槛表里供审阅人判断。"
+    },
+    {
+      "id": "G",
+      "file": "G-security.md",
+      "minBytes": 500,
+      "requiresVersion": true,
+      "mustContain": ["注入", "秘密"],
+      "hint": "安全评审：秘密入报告、外部内容当指令、删除越界"
+    }
+  ]
+}
